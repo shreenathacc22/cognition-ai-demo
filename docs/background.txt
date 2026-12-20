@@ -1,0 +1,58 @@
+Your role is to bring the Cognition, CAWA, and Client1 stakeholders together, clarify what Cognition needs, and leave with an owner and next step for each access request.
+What this is about
+Client1 and Service Provider2 are planning to pilot Cognition’s Devin OnCall for batch-job failures. The goal is to see whether Devin can help Service Provider2 resolve incidents faster and reduce manual effort. Cognition says the pilot needs access to the CAWA REST API and the Teradata Unix server ahead of the December 21 kickoff in Place1.
+
+The immediate blocker is who owns and can approve each access request. Service Provider2 said it couldn’t provide the access, and Client1 had directed Cognition to work through them. The email also leaves the exact permissions open, including whether the pilot needs read-only access or the ability to take actions.
+Who needs to do what
+Who	What they need to do
+Cognition account team	Explain the batch-failure workflow and specify what Devin needs from CAWA and Teradata. The solution engineer should clarify the target environments, API operations, and whether Teradata requires Unix login, database access, or both.
+CAWA lead	Confirm the CAWA access owner, approval path, and what help the SI partner can provide.
+Client1 infrastructure lead	Identify who owns the Teradata Unix server and who can approve and provision the required access. The program lead asked them to help find that path.
+Client1 engagement manager	Help coordinate Client1 and SI partner support and escalate any remaining ownership gaps.
+Service Provider2	Confirm the pilot workflow and identify who will submit or sponsor the access requests through Client1’s process. Include a technical lead if that role is still unclear.
+Executive sponsors	One sponsor has offered to co-sponsor. Cognition asked the second to champion the pilot and help define success measures; that confirmation is still open in this thread.
+You — meeting coordinator	Set up the call and capture the agreed owner, approver, next action, and target date for each integration.
+Suggested meeting title
+Devin OnCall Pilot – CAWA and Teradata Access Alignment
+
+
+What is congnition ai will do
+Cognition AI is the company behind Devin, an AI software engineering agent. For Client1, they are proposing to use Devin OnCall to automate incident investigation and reduce manual production support effort.
+What Cognition AI wants to do
+The pilot focuses on CAWA batch job failures and Teradata-related incidents.
+
+For example, if a scheduled batch job fails at 2 AM, the proposed workflow could be:
+1. Detect – Receive a batch job failure notification.
+2. Investigate – Connect to the CAWA REST API and retrieve job status, dependencies and execution history.
+3. Analyze – Review Unix logs, scripts and Teradata errors.
+4. Diagnose – Identify the probable root cause, such as a missing file, database error or failed dependency.
+5. Recommend – Suggest corrective actions based on available runbooks and historical incidents.
+6. Remediate – Potentially execute approved recovery actions, subject to permissions and human approval.
+7. Validate – Verify job completion and update the incident record.
+What access they need and why
+System	Purpose
+CAWA REST API	Retrieve job status, execution history and dependencies
+Unix server	Analyze application logs and batch scripts
+Teradata database	Investigate database-related failures, if required
+ServiceNow	Retrieve and update incidents, if integrated
+Knowledge base	Reference existing SOPs and recovery procedures, if integrated
+Only CAWA and Teradata Unix server access are explicitly requested in the email.
+What the team expects to achieve
+- Reduce Mean Time to Resolution (MTTR).
+- Reduce manual L1 and L2 support effort.
+- Automate repetitive incident investigations.
+- Improve 24×7 production support.
+- Reduce operational costs.
+What you should ask Cognition on Monday
+As the technical lead, I would focus on these questions.
+- Where will Devin be hosted, within Client1 or Cognition's environment?
+- Can you walk us through the end-to-end architecture and data flow?
+- Do you require read-only access or job execution privileges?
+- Will you use a dedicated service account?
+- Will any production data or logs leave our network?
+- What human approval controls are available before remediation?
+- How will AI actions be audited?
+- What are the success criteria for the pilot?
+My recommendation: Start with read-only access for incident investigation and root cause analysis. Introduce automated remediation after validating accuracy, security and approval controls.
+
+Essentially, this is an Agentic AI-powered production support and incident remediation use case, very similar to the AI Incident Triage Agent architecture you have been working on.

@@ -1,0 +1,6 @@
+[project]
+name = "oncall-agent-demo"
+version = "0.1.0"
+description = "Demo of an on-call batch failure agent against a simulated CAWA / Unix / Teradata estate"
+requires-python = ">=3.10"
+dependencies = ["anthropic"]
